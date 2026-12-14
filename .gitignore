@@ -1,0 +1,47 @@
+
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/target/
+**/.angular/
+**/coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Logs and temporary files
+*.log
+*.log.*
+*.tmp
+*.swp
+*~
+
+# Local machine and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Tool caches
+**/.cache/
+**/.copilot-specs-cache/
+
+# Database backup files
+*.dump
+*.backup
+*.bak
+*.old
+
+
+
+# Local Codex configuration
+.codex/

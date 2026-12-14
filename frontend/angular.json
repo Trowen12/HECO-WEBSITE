@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "heco-website": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "heco",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/heco-website",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.app.json",
+            "styles": ["src/styles.scss"],
+            "assets": ["src/assets", "src/_redirects"]
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "outputHashing": "all",
+              "budgets": [{"type":"initial","maximumWarning":"1.5mb","maximumError":"2mb"}]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {"buildTarget":"heco-website:build"}
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": "2380d78d-8736-441b-88b8-66893e3b45f3"
+  }
+}
