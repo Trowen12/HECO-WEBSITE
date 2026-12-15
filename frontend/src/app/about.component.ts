@@ -34,10 +34,13 @@ import { TIMELINE, VALUES } from './site-content';
         <p class="eyebrow">Our Story</p>
         <h2>Communities are best transformed when households are empowered.</h2>
         <p>
-          Hope Empowerment Community Organisation (HECO) is a Community-Based Organisation
-          registered in 2025. Working with vulnerable children and families revealed how the
-          challenges children experience are connected to pressures within struggling households,
-          and that <strong>lasting change begins at home</strong>.
+          Hope Empowerment Community Organization (HECO) was legally registered in 2025 as
+          Hope Empowerment Community Based Organization (CBO).
+        </p>
+        <p>
+          Working with vulnerable children and families revealed how the challenges children
+          experience are connected to pressures within struggling households, and that
+          <strong>lasting change begins at home.</strong>
         </p>
         <p>
           From this understanding, HECO developed a household-centred approach: strengthen the
@@ -60,7 +63,7 @@ import { TIMELINE, VALUES } from './site-content';
         <p class="eyebrow">A Message from Our Founder</p>
         <h2 id="founder-message-title">Recognising the potential in every person.</h2>
         <p>
-          Hope Empowerment Community Organization was established from a belief that communities
+          Hope Empowerment Community Organisation was established from a belief that communities
           lack access to opportunity, not ability.
         </p>
         <p>
@@ -80,7 +83,7 @@ import { TIMELINE, VALUES } from './site-content';
         </p>
         <p class="founder-message__signature">
           <strong>Henry Tumwesigye</strong><br>
-          Founder, Hope Empowerment Community Organization (HECO)
+          Founder, Hope Empowerment Community Organisation (HECO)
         </p>
         <p class="founder-message__verse">
           <em>“Each of you should use whatever gift you have received to serve others, as faithful

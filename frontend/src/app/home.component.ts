@@ -12,16 +12,15 @@ import { PROGRAMMES, TIMELINE } from './site-content';
   template: `
   <section class="home-hero" appHeroScroll>
     <div class="home-hero__copy">
-      <p class="home-kicker anim anim-1">Hope Empowerment Community Organisation</p>
-      <h1 class="home-hero__title" aria-label="Strengthening Households. Empowering Communities. Transforming Generations.">
+      <h1 class="home-hero__title anim anim-1" aria-label="Strengthening Households. Empowering Communities. Transforming Generations.">
         <span><span>Strengthening Households.</span></span>
         <span><span>Empowering Communities.</span></span>
         <span><span>Transforming Generations.</span></span>
       </h1>
-      <p class="home-hero__lead anim anim-3">HECO works to <strong>strengthen households and empower communities</strong> through sustainable, community-centred development in Mityana District, Uganda.</p>
-      <div class="home-hero__actions anim anim-4">
+      <p class="home-hero__lead anim anim-2">HECO works to <strong>strengthen households and empower communities</strong> through sustainable, community-centred development in Mityana District, Uganda.</p>
+      <div class="home-hero__actions anim anim-3">
         <a class="btn btn--blue" routerLink="/our-work">Explore Our Work</a>
-        <a class="btn btn--outline-dark" routerLink="/donate">Support Our Work</a>
+        <a class="btn btn--outline-dark" routerLink="/get-involved">Get Involved</a>
       </div>
     </div>
     <div class="home-hero__media">
@@ -149,24 +148,25 @@ import { PROGRAMMES, TIMELINE } from './site-content';
         <a class="home-link" routerLink="/news-stories">Explore stories <span class="arrow" aria-hidden="true"></span></a>
       </div>
       <div class="home-stories__grid" appReveal>
-        <figure class="home-stories__card home-stories__card--video">
-          <div class="home-stories__media home-stories__media--video">
-            <heco-photo kind="video" src="assets/videos/community-video.mp4" poster="assets/images/pages/home/stories/community-video-poster.jpg" label="COMMUNITY-VIDEO"></heco-photo>
+        <figure class="home-stories__card">
+          <div class="home-stories__media">
+            <heco-photo src="assets/images/pages/home/stories/household-story.jpg" label="HOUSEHOLD-STORY" alt="A family seated together outside their home." focalPosition="center 40%"></heco-photo>
           </div>
           <figcaption class="home-stories__caption">
             <p class="home-stories__eyebrow">Watch</p>
             <h3>A glimpse of community life</h3>
-            <a routerLink="/news-stories">More stories <span class="arrow" aria-hidden="true"></span></a>
+            <a routerLink="/news-stories" fragment="photo-gallery">More stories <span class="arrow" aria-hidden="true"></span></a>
           </figcaption>
         </figure>
         <figure class="home-stories__card">
           <div class="home-stories__media">
-            <heco-photo src="assets/images/pages/home/stories/children-image.jpg" label="CHILDREN-IMAGE" focalPosition="center 40%"></heco-photo>
+            <heco-photo kind="video" src="assets/videos/community-video.mp4" poster="assets/images/pages/home/stories/community-video-poster.jpg" label="DEBORAH-VIDEO"></heco-photo>
           </div>
+          <p class="home-stories__walk-caption">Walk with Deborah.</p>
           <figcaption class="home-stories__caption">
             <p class="home-stories__eyebrow">Learning</p>
             <h3>Every child deserves the chance to learn</h3>
-            <a routerLink="/news-stories">See the photo gallery <span class="arrow" aria-hidden="true"></span></a>
+            <a routerLink="/news-stories">More stories <span class="arrow" aria-hidden="true"></span></a>
           </figcaption>
         </figure>
         <figure class="home-stories__card">
