@@ -20,7 +20,7 @@ import { PROGRAMMES, TIMELINE } from './site-content';
       </h1>
       <p class="home-hero__lead anim anim-3">HECO works to <strong>strengthen households and empower communities</strong> through sustainable, community-centred development in Mityana District, Uganda.</p>
       <div class="home-hero__actions anim anim-4">
-        <a class="btn btn--blue" routerLink="/our-approach">Discover Our Approach</a>
+        <a class="btn btn--blue" routerLink="/our-work">Explore Our Work</a>
         <a class="btn btn--outline-dark" routerLink="/donate">Support Our Work</a>
       </div>
     </div>
@@ -81,7 +81,7 @@ import { PROGRAMMES, TIMELINE } from './site-content';
         <p class="home-kicker">Our Approach</p>
         <h2>A school-centred community hub for household empowerment.</h2>
         <p>The school is a trusted meeting point that connects children, parents, households, teachers, local leaders and partners. Through this hub, HECO coordinates support so that <strong>every household can strengthen its resilience and every child can thrive.</strong></p>
-        <a class="home-link" routerLink="/our-approach">Explore Our Approach</a>
+        <a class="home-link" routerLink="/our-work">Explore Our Work</a>
       </div>
     </div>
   </section>

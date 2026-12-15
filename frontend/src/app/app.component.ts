@@ -5,15 +5,16 @@ import { Subscription, filter } from 'rxjs';
 import { SiteHeaderComponent } from './site-header.component';
 import { SiteFooterComponent } from './site-footer.component';
 import { PROGRAMMES } from './site-content';
+import { PageMotionDirective } from './page-motion.directive';
 
 @Component({
   selector: 'heco-root',
   standalone: true,
-  imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent],
+  imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent, PageMotionDirective],
   template: `
     <a class="skip-link" href="#main-content">Skip to main content</a>
     @if (!isAdmin) { <heco-header /> }
-    <main class="route-shell" id="main-content">
+    <main class="route-shell" id="main-content" appPageMotion>
       <router-outlet />
     </main>
     @if (!isAdmin) { <heco-footer /> }

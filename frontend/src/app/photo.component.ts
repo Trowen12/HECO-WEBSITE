@@ -59,7 +59,7 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
   },
   'DONATE-HERO': {
     src: 'assets/images/pages/donate/hero/donation-hero.jpg',
-    alt: 'An adult walking with children along a village path.'
+    alt: 'Children gathered together outdoors.'
   },
   'DONATE-IMAGE': {
     src: 'assets/images/pages/donate/why-support/supporting-households.jpg',
@@ -170,10 +170,24 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
   template: `
     @if (resolvedSrc) {
       @if (kind === 'video') {
-        <video [src]="resolvedSrc" [poster]="poster || null" controls playsinline preload="metadata"
-               [attr.aria-label]="label"
-               [style.object-position]="focalPosition"
-               style="width:100%;height:100%;object-fit:cover"></video>
+        <div class="video-player">
+          <video #video [src]="resolvedSrc" [poster]="poster || null" playsinline preload="metadata"
+                 [attr.aria-label]="label"
+                 [style.object-position]="focalPosition"
+                 (play)="isPlaying = true"
+                 (ended)="isPlaying = false"
+                 (error)="playbackError = 'Unable to load this video.'"
+                 style="width:100%;height:100%;object-fit:cover"></video>
+          @if (!isPlaying) {
+            <button class="video-player__play" type="button" (click)="playVideo(video)"
+                    [attr.aria-label]="'Play video: ' + label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            </button>
+          }
+          @if (playbackError) {
+            <p class="video-player__error" role="alert">{{ playbackError }}</p>
+          }
+        </div>
       } @else {
         <img [src]="resolvedSrc" [alt]="resolvedAlt"
              [style.object-position]="focalPosition"
@@ -197,6 +211,31 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
   `,
   styles: [`
     :host { display: block; height: 100%; }
+    .video-player { position: relative; width: 100%; height: 100%; }
+    .video-player__play {
+      position: absolute; top: 50%; left: 50%;
+      display: grid; width: 76px; height: 76px;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(255, 255, 255, .9);
+      border-radius: 50%;
+      background: rgba(16, 40, 60, .82);
+      color: #fff;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .video-player__play:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(16, 40, 60, .96);
+    }
+    .video-player__play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .video-player__play svg { width: 30px; height: 30px; fill: currentColor; }
+    .video-player__error {
+      position: absolute; right: 12px; bottom: 12px; left: 12px;
+      margin: 0; padding: 8px 12px;
+      background: rgba(16, 40, 60, .9); color: #fff;
+      font-size: 14px; text-align: center;
+    }
     .media-slot {
       width: 100%; height: 100%;
       display: flex; flex-direction: column;
@@ -233,4 +272,15 @@ export class PhotoComponent {
   @Input() focalPosition = '50% 50%';
   /** Optional video poster path shown before playback. */
   @Input() poster = '';
+  isPlaying = false;
+  playbackError = '';
+
+  async playVideo(video: HTMLVideoElement): Promise<void> {
+    this.playbackError = '';
+    try {
+      await video.play();
+    } catch {
+      this.playbackError = 'Unable to play this video. Please try again.';
+    }
+  }
 }

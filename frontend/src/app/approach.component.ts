@@ -47,7 +47,7 @@ import { HUB_NODES, PROCESS_STAGES, PROGRAMMES } from './site-content';
           livelihoods, financial literacy, community leadership and child development,
           so that strengthening one household strengthens the whole community around it.
         </p>
-        <div class="split__foot"><a class="text-link" routerLink="/our-work">Explore our work <span class="arrow" aria-hidden="true"></span></a></div>
+        <div class="split__foot"><a class="text-link" routerLink="/our-work">Explore Our Work <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </div>
   </section>
@@ -140,7 +140,7 @@ import { HUB_NODES, PROCESS_STAGES, PROGRAMMES } from './site-content';
       </p>
       <div class="cta__actions">
         <a class="btn btn--blue btn--lg" routerLink="/get-involved">Partner With HECO <span class="arrow" aria-hidden="true"></span></a>
-        <a class="btn btn--outline-dark btn--lg" routerLink="/our-work">See Our Work</a>
+        <a class="btn btn--outline-dark btn--lg" routerLink="/our-work">Explore Our Work</a>
       </div>
     </div>
   </section>

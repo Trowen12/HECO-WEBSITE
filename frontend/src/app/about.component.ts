@@ -49,6 +49,49 @@ import { TIMELINE, VALUES } from './site-content';
     </div>
   </section>
 
+  <div class="section founder-message" role="region" aria-labelledby="founder-message-title">
+    <div class="container split">
+      <div class="split__media founder-message__media" appReveal>
+        <div class="heco-photo founder-message__photo">
+          <heco-photo src="assets/images/pages/who-we-are/founder/henry-tumwesigye.jpeg" label="FOUNDER-PORTRAIT" alt="Portrait of Henry Tumwesigye, founder of HECO"></heco-photo>
+        </div>
+      </div>
+      <div class="split__body founder-message__copy" appReveal data-delay="1">
+        <p class="eyebrow">A Message from Our Founder</p>
+        <h2 id="founder-message-title">Recognising the potential in every person.</h2>
+        <p>
+          Hope Empowerment Community Organization was established from a belief that communities
+          lack access to opportunity, not ability.
+        </p>
+        <p>
+          I believe every person has potential, gifts and abilities that can be nurtured and
+          developed. Sometimes, what people need is not someone to define their future for them,
+          but an opportunity, encouragement and an environment in which they can discover and use
+          what they already have.
+        </p>
+        <p>
+          Through HECO, we seek to work alongside households and communities, supporting practical
+          opportunities in education, livelihoods and household development.
+        </p>
+        <p>
+          Our journey is still growing. We are starting with households, learning from communities
+          and building an approach that recognises human potential and encourages people to become
+          active participants in shaping their own futures.
+        </p>
+        <p class="founder-message__signature">
+          <strong>Henry Tumwesigye</strong><br>
+          Founder, Hope Empowerment Community Organization (HECO)
+        </p>
+        <p class="founder-message__verse">
+          <em>“Each of you should use whatever gift you have received to serve others, as faithful
+          stewards of God's grace in its various forms.”</em><br>
+          <em>1 Peter 4:10 (NIV)</em>
+        </p>
+        <p class="founder-message__tagline"><em>Empowering for Generations</em></p>
+      </div>
+    </div>
+  </div>
+
   <!-- WHY HECO EXISTS -->
   <section class="section">
     <div class="container">
@@ -86,8 +129,8 @@ import { TIMELINE, VALUES } from './site-content';
           <h2>Working with the <strong>structures communities already have</strong>.</h2>
           <p class="lead">HECO does not arrive with pre-packaged solutions. We work alongside households, parents, teachers, local leaders and existing community structures, building on local knowledge and strengthening what is already there.</p>
         </div>
-        <a class="about-community__link" routerLink="/our-approach">
-          Explore our approach <span class="arrow" aria-hidden="true"></span>
+        <a class="about-community__link" routerLink="/our-work">
+          Explore Our Work <span class="arrow" aria-hidden="true"></span>
         </a>
       </div>
       <div class="about-community__gallery" appReveal>
@@ -117,11 +160,11 @@ import { TIMELINE, VALUES } from './site-content';
   </section>
 
   <!-- VISION & MISSION (preview) -->
-  <section class="section section--soft">
+  <section class="section section--soft about-vision">
     <div class="container">
       <div appReveal style="max-width:720px;margin:0 auto;text-align:center">
         <p class="eyebrow" style="justify-content:center">Vision & Mission</p>
-        <blockquote style="font-size:clamp(20px,2.4vw,30px);font-weight:700;line-height:1.35;letter-spacing:-0.5px;margin:20px 0 30px">
+        <blockquote class="about-vision__quote">
           “Communities that meet children's educational and developmental needs, fostering a strong, skilled and self-reliant generation.”
         </blockquote>
         <a class="btn btn--blue" routerLink="/vision-mission">Read our full vision & mission <span class="arrow" aria-hidden="true"></span></a>
@@ -159,7 +202,6 @@ import { TIMELINE, VALUES } from './site-content';
       </div>
       <div appReveal data-delay="1">
         <div class="heco-photo heco-photo--wide" style="border-radius:8px"><heco-photo src="assets/images/pages/who-we-are/where-we-work/mityana-image.jpg" label="MITYANA-IMAGE"></heco-photo></div>
-        <p class="photo-caption">Mityana District, Uganda</p>
       </div>
     </div>
   </section>
@@ -189,7 +231,7 @@ import { TIMELINE, VALUES } from './site-content';
       <h2>Want to understand how we work?</h2>
       <p>Explore our approach, our programmes, or reach out. We'd love to connect.</p>
       <div class="cta__actions">
-        <a class="btn btn--blue btn--lg" routerLink="/our-approach">Our Approach <span class="arrow" aria-hidden="true"></span></a>
+        <a class="btn btn--blue btn--lg" routerLink="/our-work">Explore Our Work <span class="arrow" aria-hidden="true"></span></a>
         <a class="btn btn--outline-dark btn--lg" routerLink="/get-involved">Get Involved</a>
       </div>
     </div>

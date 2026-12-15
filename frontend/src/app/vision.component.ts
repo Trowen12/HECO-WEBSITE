@@ -21,37 +21,36 @@ import { VALUES } from './site-content';
   </section>
 
   <!-- VISION -->
-  <section class="section">
+  <section class="section vision-section">
     <div class="container split">
-      <div appReveal>
+      <div class="purpose-card" appReveal>
         <p class="eyebrow">Our Vision</p>
-        <blockquote style="font-size:clamp(26px,3.2vw,42px);font-weight:800;line-height:1.25;letter-spacing:-1px;margin:0 0 26px">
+        <blockquote class="purpose-card__quote">
           “Communities that meet children's educational and developmental needs, fostering a strong, skilled and self-reliant generation.”
         </blockquote>
-        <p class="muted">This is the future HECO seeks to contribute towards, communities where every child has the support they need to learn, grow and become part of a skilled, self-reliant generation.</p>
+        <p class="purpose-card__support">This is the future HECO seeks to contribute towards, communities where every child has the support they need to learn, grow and become part of a skilled, self-reliant generation.</p>
       </div>
       <div appReveal data-delay="1">
         <div class="heco-photo heco-photo--tall"><heco-photo src="assets/images/pages/vision-mission/vision/children-vision.jpg" label="VISION-IMAGE"></heco-photo></div>
-        <p class="photo-caption">Children and education in the community.</p>
       </div>
     </div>
   </section>
 
   <!-- MISSION -->
-  <section class="section section--soft">
+  <section class="section section--soft mission-section">
     <div class="container split split--reverse">
       <div class="split__media" appReveal>
         <div class="heco-photo heco-photo--tall"><heco-photo src="assets/images/pages/vision-mission/mission/household-mission.jpg" label="MISSION-IMAGE"></heco-photo></div>
       </div>
-      <div class="split__body" appReveal data-delay="1">
+      <div class="split__body purpose-card" appReveal data-delay="1">
         <p class="eyebrow">Our Mission</p>
-        <p style="font-size:clamp(18px,2vw,24px);font-weight:600;line-height:1.5">
+        <blockquote class="purpose-card__quote purpose-card__quote--mission">
           “To strengthen community-based systems that enable vulnerable children and families
           to access education, healthcare and economic opportunities through locally led,
           sustainable solutions.”
-        </p>
-        <p class="muted" style="margin-top:22px">Our mission guides everything we do, from household empowerment to community leadership.</p>
-        <div class="split__foot"><a class="text-link" routerLink="/our-approach">See our approach <span class="arrow" aria-hidden="true"></span></a></div>
+        </blockquote>
+        <p class="purpose-card__support">Our mission guides everything we do, from household empowerment to community leadership.</p>
+        <div class="split__foot"><a class="text-link" routerLink="/our-work">Explore Our Work <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </div>
   </section>
@@ -83,7 +82,7 @@ import { VALUES } from './site-content';
       </p>
       <div class="cta__actions">
         <a class="btn btn--blue btn--lg" routerLink="/get-involved">Get Involved <span class="arrow" aria-hidden="true"></span></a>
-        <a class="btn btn--outline-dark btn--lg" routerLink="/our-work">Our Work</a>
+        <a class="btn btn--outline-dark btn--lg" routerLink="/our-work">Explore Our Work</a>
       </div>
     </div>
   </section>

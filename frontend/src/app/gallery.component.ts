@@ -32,13 +32,6 @@ export interface GalleryItem {
               <div class="gallery__panel-media">
                 <heco-photo [src]="item.src ?? ''" [kind]="item.kind ?? 'image'" [label]="item.label" [alt]="item.label"></heco-photo>
               </div>
-              <div class="gallery__panel-shade"></div>
-              <span class="gallery__panel-title">{{ item.label }}</span>
-              <div class="gallery__panel-content">
-                <p class="gallery__panel-tag">Field photograph</p>
-                <h3>{{ item.label }}</h3>
-                <span class="gallery__panel-link">Click to enlarge <span class="arrow" aria-hidden="true"></span></span>
-              </div>
             </figure>
           }
         </div>
