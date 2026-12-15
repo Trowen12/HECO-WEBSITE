@@ -195,7 +195,7 @@ import { PROGRAMMES, TIMELINE } from './site-content';
         <div class="home-actions">
           <a routerLink="/get-involved">Partner with HECO</a>
           <a routerLink="/volunteer">Volunteer</a>
-          <a routerLink="/donate">Support our work</a>
+          <a routerLink="/our-work">Explore our work</a>
         </div>
       </div>
     </div>
@@ -207,7 +207,7 @@ import { PROGRAMMES, TIMELINE } from './site-content';
       <h2>Together, we can build stronger households and brighter futures.</h2>
       <p>Be part of a community-centred approach that creates opportunities for families and children in Mityana District.</p>
       <div class="home-close__actions">
-        <a class="btn btn--blue" routerLink="/donate">Support Our Work</a>
+        <a class="btn btn--blue" routerLink="/our-work">Explore Our Work</a>
         <a class="btn btn--outline-light" routerLink="/get-involved">Partner With HECO</a>
       </div>
     </div>
@@ -216,11 +216,11 @@ import { PROGRAMMES, TIMELINE } from './site-content';
 })
 export class HomeComponent {
   private readonly panelImages: Record<string, string> = {
-    'household-empowerment': 'assets/images/pages/home/programme-panels/household-empowerment.jpg',
+    'household-empowerment': 'assets/images/pages/who-we-are/community-centred-work/background.jpg',
     'sustainable-livelihoods': 'assets/images/pages/home/programme-panels/sustainable-livelihoods.jpg',
     'agriculture': 'assets/images/pages/home/programme-panels/agriculture.jpg',
     'education-support': 'assets/images/pages/home/programme-panels/education-support.jpg',
-    'capacity-building': 'assets/images/pages/home/programme-panels/capacity-building.jpg',
+    'capacity-building': 'assets/images/pages/home/approach/approach-image.jpg',
     'financial-literacy': 'assets/images/pages/home/programme-panels/financial-literacy.jpg'
   };
   stages = [

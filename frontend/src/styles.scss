@@ -10526,7 +10526,7 @@ main.route-shell .page-image-motion.page-motion-visible {
     height: auto;
     min-height: clamp(560px, 72svh, 720px);
     overflow: hidden;
-    border-radius: 0;
+    border-radius: 0 0 24px 24px;
     background: #fff;
   }
 
@@ -10661,7 +10661,7 @@ main.route-shell .page-image-motion.page-motion-visible {
     height: auto;
     min-height: 0;
     overflow: hidden;
-    border-radius: 0;
+    border-radius: 0 0 24px 24px;
     background: #fff;
   }
 
@@ -10780,7 +10780,7 @@ heco-home .home-stories__walk-caption {
     height: auto;
     min-height: clamp(620px, 76svh, 760px);
     overflow: hidden;
-    border-radius: 0;
+    border-radius: 0 0 24px 24px;
     background: #e8e4dc;
   }
 
@@ -10841,34 +10841,35 @@ heco-home .home-stories__walk-caption {
     z-index: 2;
     top: 50%;
     left: clamp(24px, 5vw, 72px);
-    inset-inline: auto;
+    right: auto;
+    bottom: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    width: clamp(330px, 32vw, 420px);
-    max-width: 420px;
+    width: clamp(340px, 29vw, 360px);
+    max-width: 360px;
     min-height: 0;
     margin: 0;
-    padding: clamp(28px, 3vw, 42px);
+    padding: clamp(26px, 2.6vw, 34px);
     transform: translateY(-50%);
     background: rgba(255, 255, 255, .96);
     border: 1px solid rgba(23, 59, 86, .12);
-    border-radius: 8px;
-    box-shadow: 0 18px 44px rgba(7, 22, 34, .18);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(7, 22, 34, .14);
     color: var(--heco-ink);
     text-align: left;
   }
 
   main.route-shell heco-home .home-hero h1.home-hero__title,
   main.route-shell .hero--page .hero__copy h1 {
-    max-width: 16ch;
-    margin: 0 0 18px;
+    max-width: 15ch;
+    margin: 0 0 16px;
     color: var(--heco-ink);
     font-family: var(--font-heading);
-    font-size: clamp(34px, 3vw, 42px);
+    font-size: clamp(32px, 2.6vw, 36px);
     font-weight: 500;
-    line-height: 1.08;
+    line-height: 1.06;
     letter-spacing: -.025em;
     text-align: left;
     text-shadow: none;
@@ -10879,10 +10880,10 @@ heco-home .home-stories__walk-caption {
   main.route-shell .hero--page .hero__lead {
     position: static;
     max-width: 42ch;
-    margin: 0 0 22px;
+    margin: 0 0 18px;
     color: var(--heco-muted);
-    font-size: clamp(15px, 1.1vw, 17px);
-    line-height: 1.55;
+    font-size: clamp(14px, 1vw, 15px);
+    line-height: 1.5;
     text-align: left;
     text-shadow: none;
   }

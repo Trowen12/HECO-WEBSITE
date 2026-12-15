@@ -14,8 +14,8 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
     alt: 'Children with bicycles on a rural road.'
   },
   'HOUSEHOLD-EMPOWERMENT-IMAGE': {
-    src: 'assets/images/pages/home/hero/hero-image.jpg',
-    alt: 'An adult walking with children along a village path.'
+    src: 'assets/images/pages/who-we-are/community-centred-work/background.jpg',
+    alt: 'A HECO community worker standing with a child and her grandparents.'
   },
   'SUSTAINABLE-LIVELIHOODS-IMAGE': {
     src: 'assets/images/pages/news-stories/hero/stories-hero.jpg',
@@ -30,11 +30,11 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
     alt: 'Two schoolboys standing together outside a wooden building.'
   },
   'CAPACITY-BUILDING-IMAGE': {
-    src: 'assets/images/pages/news-stories/featured/featured-story.jpg',
-    alt: 'Children studying together by lamplight.'
+    src: 'assets/images/pages/home/approach/approach-image.jpg',
+    alt: 'A community worker leading a practical household learning session.'
   },
   'FINANCIAL-LITERACY-IMAGE': {
-    src: 'assets/images/pages/news-stories/community/community-gathering.jpg',
+    src: 'assets/images/pages/home/programme-panels/financial-literacy.jpg',
     alt: 'Community members gathered together outside a home.'
   },
   'COMMUNITY-LEADERSHIP-IMAGE': {
@@ -50,8 +50,8 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
     alt: 'A child standing outdoors.'
   },
   'OUR-APPROACH-HERO': {
-    src: 'assets/images/pages/our-approach/hero/school-community-hub.jpg',
-    alt: 'Children and community members gathered at a water point.'
+    src: 'assets/images/pages/home/approach/approach-image.jpg',
+    alt: 'Community members gathered together outside a home.'
   },
   'APPROACH-IMAGE': {
     src: 'assets/images/pages/who-we-are/community/community-image.jpg',

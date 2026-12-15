@@ -81,7 +81,7 @@ import { PROGRAMMES } from './site-content';
       <p>Every programme area welcomes collaboration, from funding and technical partnerships to volunteering and community engagement.</p>
       <div class="cta__actions">
         <a class="btn btn--blue btn--lg" routerLink="/get-involved">Partner With HECO <span class="arrow" aria-hidden="true"></span></a>
-        <a class="btn btn--outline-dark btn--lg" routerLink="/donate">Support Our Work</a>
+        <a class="btn btn--outline-dark btn--lg" routerLink="/our-work">Explore Our Work</a>
       </div>
     </div>
   </section>

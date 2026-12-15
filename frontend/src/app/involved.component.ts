@@ -80,8 +80,8 @@ import { HeroScrollDirective } from './hero-scroll.directive';
         <article class="editorial-card" id="pray" appReveal data-delay="2">
           <div class="editorial-card__media">
             <heco-photo
-              src="assets/images/pages/get-involved/take-part/community-garden.jpg"
-              alt="Community members working together in a garden."></heco-photo>
+              src="assets/images/pages/get-involved/take-part/support-prayer.jpg"
+              alt="A family sharing a moment of prayer and encouragement together."></heco-photo>
             <span class="editorial-card__image-label">Support and prayer</span>
           </div>
           <div class="editorial-card__body">
@@ -92,7 +92,7 @@ import { HeroScrollDirective } from './hero-scroll.directive';
               community development. Prayer partners are also welcome to stand with families.
             </p>
             <div class="editorial-card__links">
-              <a class="editorial-card__link" routerLink="/donate">Support our work <span class="arrow" aria-hidden="true"></span></a>
+              <a class="editorial-card__link" routerLink="/our-work">Explore our work <span class="arrow" aria-hidden="true"></span></a>
               <a class="editorial-card__link" routerLink="/contact">Pray with us <span class="arrow" aria-hidden="true"></span></a>
             </div>
           </div>
