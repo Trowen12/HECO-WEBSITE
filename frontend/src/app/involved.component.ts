@@ -39,8 +39,8 @@ import { HeroScrollDirective } from './hero-scroll.directive';
         <article class="editorial-card" id="partner" appReveal data-delay="0">
           <div class="editorial-card__media">
             <heco-photo
-              src="assets/images/pages/get-involved/take-part/partnership-household-visit.jpg"
-              alt="A household visit with a family in their community."></heco-photo>
+              src="assets/images/pages/news-stories/gallery/community-gathering.jpg"
+              alt="Community members gathered to discuss shared priorities."></heco-photo>
             <span class="editorial-card__image-label">Partnership</span>
           </div>
           <div class="editorial-card__body">
@@ -59,8 +59,8 @@ import { HeroScrollDirective } from './hero-scroll.directive';
         <article class="editorial-card" id="skills" appReveal data-delay="1">
           <div class="editorial-card__media">
             <heco-photo
-              src="assets/images/pages/get-involved/take-part/volunteer-field-work.jpg"
-              alt="A child helping with a household task outdoors."></heco-photo>
+              src="assets/images/pages/get-involved/take-part/community-garden.jpg"
+              alt="Community members planting together in a garden."></heco-photo>
             <span class="editorial-card__image-label">Time and expertise</span>
           </div>
           <div class="editorial-card__body">
