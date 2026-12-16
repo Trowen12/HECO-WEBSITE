@@ -23,25 +23,30 @@ import { CONTACT } from './site-content';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section contact-section">
     <div class="container">
-      <div class="split">
-        <div appReveal>
+      <div class="contact-panel">
+        <div class="contact-panel__details" appReveal>
           <p class="eyebrow">Contact Details</p>
           <h2>{{ contact.org }}</h2>
           <p class="lead">{{ contact.location }}</p>
-          <div style="margin-top:28px">
-            <p><strong>Email</strong><br><a href="mailto:{{ contact.email }}" style="color:var(--blue-dark);font-weight:600;font-size:18px">{{ contact.email }}</a></p>
-            <p class="muted" style="font-size:14px;margin-top:24px">
-              Phone number and social media links will be published here once verified by HECO.
-            </p>
+          <div class="contact-panel__email">
+            <span class="contact-panel__email-label">Email</span>
+            <a class="contact-panel__email-link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
           </div>
-          <div style="margin-top:32px" class="heco-photo heco-photo--wide" ><heco-photo src="assets/images/pages/contact/contact-details-and-form/mityana-image.jpg" label="MITYANA-IMAGE"></heco-photo></div>
-          <p class="photo-caption">Mityana District, Uganda</p>
+          <p class="contact-panel__note">
+            Phone and social media details will be shared once verified by HECO.
+          </p>
+          <div class="heco-photo heco-photo--wide contact-panel__photo">
+            <heco-photo src="assets/images/pages/contact/contact-details-and-form/mityana-image.jpg" label="MITYANA-IMAGE"></heco-photo>
+          </div>
         </div>
 
-        <div appReveal data-delay="1">
-          <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="contact-panel__message" appReveal data-delay="1">
+          <p class="eyebrow">Your enquiry</p>
+          <h2 id="contact-form-heading">Send us a message.</h2>
+          <p class="contact-panel__intro">Share a few details and we’ll connect you with the right person.</p>
+          <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" aria-labelledby="contact-form-heading" novalidate>
             <div class="form-grid">
               <div class="field">
                 <label for="c-name">Full name *</label>
