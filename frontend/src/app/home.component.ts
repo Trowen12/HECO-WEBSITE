@@ -160,9 +160,8 @@ import { PROGRAMMES, TIMELINE } from './site-content';
         </figure>
         <figure class="home-stories__card">
           <div class="home-stories__media">
-            <heco-photo kind="video" src="assets/videos/community-video.mp4" poster="assets/images/pages/home/stories/community-video-poster.jpg" label="DEBORAH-VIDEO"></heco-photo>
+            <heco-photo src="assets/images/pages/home/programme-panels/capacity-building.jpg" label="CAPACITY-BUILDING" alt="Children studying together in a classroom." focalPosition="center 40%"></heco-photo>
           </div>
-          <p class="home-stories__walk-caption">Walk with Deborah.</p>
           <figcaption class="home-stories__caption">
             <p class="home-stories__eyebrow">Learning</p>
             <h3>Every child deserves the chance to learn</h3>
