@@ -25,7 +25,7 @@ import { TIMELINE, VALUES } from './site-content';
   </section>
 
   <!-- OUR STORY -->
-  <section class="section">
+  <section class="section" id="our-story">
     <div class="container split">
       <div class="split__media" appReveal>
         <div class="heco-photo heco-photo--tall"><heco-photo src="assets/images/pages/who-we-are/our-story/two-boys-outside-home.jpg" label="WHO-WE-ARE-IMAGE"></heco-photo></div>
@@ -52,7 +52,7 @@ import { TIMELINE, VALUES } from './site-content';
     </div>
   </section>
 
-  <div class="section founder-message" role="region" aria-labelledby="founder-message-title">
+  <div class="section founder-message" id="founder-message" role="region" aria-labelledby="founder-message-title">
     <div class="container split">
       <div class="split__media founder-message__media" appReveal>
         <div class="heco-photo founder-message__photo">
@@ -96,7 +96,7 @@ import { TIMELINE, VALUES } from './site-content';
   </div>
 
   <!-- WHY HECO EXISTS -->
-  <section class="section">
+  <section class="section" id="why-heco-exists">
     <div class="container">
       <div class="split">
         <div appReveal>
@@ -124,7 +124,7 @@ import { TIMELINE, VALUES } from './site-content';
   </section>
 
   <!-- COMMUNITY-CENTRED WORK -->
-  <section class="section about-community">
+  <section class="section about-community" id="who-we-work-with">
     <div class="container about-community__container">
       <div class="about-community__intro" appReveal>
         <div class="about-community__copy">
@@ -176,7 +176,7 @@ import { TIMELINE, VALUES } from './site-content';
   </section>
 
   <!-- VALUES -->
-  <section class="section">
+  <section class="section" id="our-values">
     <div class="container">
       <div style="max-width:640px;margin-bottom:44px" appReveal>
         <p class="eyebrow">Our Values</p>
@@ -191,7 +191,7 @@ import { TIMELINE, VALUES } from './site-content';
   </section>
 
   <!-- WHERE WE WORK -->
-  <section class="section">
+  <section class="section" id="where-we-work">
     <div class="container split">
       <div appReveal>
         <p class="eyebrow">Where We Work</p>

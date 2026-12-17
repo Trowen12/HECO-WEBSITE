@@ -4,7 +4,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/ro
 import { Subscription, filter } from 'rxjs';
 import { SiteHeaderComponent } from './site-header.component';
 import { SiteFooterComponent } from './site-footer.component';
-import { PROGRAMMES } from './site-content';
+import { PROGRAMMES, WORK_AREAS } from './site-content';
 import { PageMotionDirective } from './page-motion.directive';
 
 @Component({
@@ -46,7 +46,8 @@ export class AppComponent implements OnInit, OnDestroy {
       route = route.firstChild;
     }
     const programme = programmeSlug
-      ? PROGRAMMES.find(item => item.slug === programmeSlug)
+      ? WORK_AREAS.find(item => item.slug === programmeSlug) ??
+        PROGRAMMES.find(item => item.slug === programmeSlug)
       : undefined;
     const pageTitle = programme?.title ?? (typeof data['title'] === 'string' ? data['title'] : 'HECO');
     this.title.setTitle(`${pageTitle} | HECO`);

@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { PhotoComponent } from './photo.component';
 import { RevealDirective } from './reveal.directive';
 import { HeroScrollDirective } from './hero-scroll.directive';
-import { HUB_NODES, PROCESS_STAGES, PROGRAMMES } from './site-content';
+import { HUB_NODES, PROCESS_STAGES } from './site-content';
 
 @Component({
   selector: 'heco-approach',
@@ -71,43 +71,17 @@ import { HUB_NODES, PROCESS_STAGES, PROGRAMMES } from './site-content';
     </div>
   </section>
 
-  <!-- CONNECTED PROGRAMME AREAS -->
+  <!-- GUIDING PRINCIPLE -->
   <section class="section">
-    <div class="container">
-      <div class="editorial-section-heading" appReveal>
-        <p class="eyebrow">Connected Programme Areas</p>
-        <h2>One hub, supporting every part of family life.</h2>
-        <p class="lead">
-          The model connects household resilience, children's wellbeing and local leadership
-          rather than treating each need as a separate project.
-        </p>
-      </div>
-
-      <div class="editorial-card-grid">
-        @for (area of programmeGroups; track area.title; let i = $index) {
-          <article class="editorial-card" appReveal [attr.data-delay]="i">
-            <a class="editorial-card__media"
-               [routerLink]="['/our-work', area.programmes[0].slug]"
-               [attr.aria-label]="'Explore ' + area.title">
-              <heco-photo [src]="area.image" [alt]="area.alt"></heco-photo>
-              <span class="editorial-card__shade"></span>
-              <span class="editorial-card__popup">Explore this area <span class="arrow" aria-hidden="true"></span></span>
-            </a>
-            <div class="editorial-card__body">
-              <p class="editorial-card__eyebrow">{{ area.eyebrow }}</p>
-              <h3>{{ area.title }}</h3>
-              <p>{{ area.body }}</p>
-              <div class="editorial-card__links">
-                @for (programme of area.programmes; track programme.slug) {
-                  <a class="editorial-card__link" [routerLink]="['/our-work', programme.slug]">
-                    {{ programme.title }} <span class="arrow" aria-hidden="true"></span>
-                  </a>
-                }
-              </div>
-            </div>
-          </article>
-        }
-      </div>
+    <div class="container" style="max-width:820px;text-align:center" appReveal>
+      <p class="eyebrow" style="justify-content:center">Our Guiding Principle</p>
+      <h2>The child opens the door. The household becomes part of the story. The community helps build the future.</h2>
+      <p class="lead" style="margin:0 auto 34px">
+        Household empowerment is the overarching purpose connecting every area of HECO's work.
+        The school-centred hub brings children, households, schools and communities together so
+        support is coordinated and families can strengthen their own paths towards resilience.
+      </p>
+      <a class="btn btn--blue" routerLink="/our-work">Explore the Five Areas of Work <span class="arrow" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -149,30 +123,4 @@ import { HUB_NODES, PROCESS_STAGES, PROGRAMMES } from './site-content';
 export class ApproachComponent {
   nodes = HUB_NODES;
   stages = PROCESS_STAGES;
-  programmeGroups = [
-    {
-      eyebrow: 'Household resilience',
-      title: 'Stronger households',
-      body: 'Families build on their strengths and plan for more resilient livelihoods, food security and financial wellbeing.',
-      image: 'assets/images/pages/our-approach/programme-areas/family-outdoors.jpg',
-      alt: 'Two children sitting together outdoors.',
-      programmes: PROGRAMMES.filter(p => ['household-empowerment', 'sustainable-livelihoods', 'agriculture', 'financial-literacy'].includes(p.slug))
-    },
-    {
-      eyebrow: 'Children at the centre',
-      title: 'Children thriving',
-      body: 'Schools, households and community services connect around children’s learning, health and development.',
-      image: 'assets/images/pages/our-approach/programme-areas/children-learning.jpg',
-      alt: 'A child smiling outdoors.',
-      programmes: PROGRAMMES.filter(p => ['education-support', 'child-development', 'health-wellbeing'].includes(p.slug))
-    },
-    {
-      eyebrow: 'Locally led',
-      title: 'Community ownership',
-      body: 'Training, leadership and shared responsibility help communities sustain progress from within.',
-      image: 'assets/images/pages/our-approach/programme-areas/community-gathering.jpg',
-      alt: 'Community members gathered together outside a home.',
-      programmes: PROGRAMMES.filter(p => ['capacity-building', 'community-leadership'].includes(p.slug))
-    }
-  ];
 }
