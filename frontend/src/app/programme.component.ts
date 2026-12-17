@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PhotoComponent } from './photo.component';
 import { RevealDirective } from './reveal.directive';
 import { HeroScrollDirective } from './hero-scroll.directive';
-import { PROGRAMMES, Programme } from './site-content';
+import { PROGRAMMES, Programme, WORK_AREAS, WorkArea } from './site-content';
 import { Subscription } from 'rxjs';
 
 type ProgrammeSectionPhoto = {
@@ -168,7 +168,7 @@ const PROGRAMME_SECTION_PHOTOS: Record<string, Record<string, ProgrammeSectionPh
     <section class="section">
       <div class="container">
         @for (s of p.sections; track s.title; let i = $index) {
-          @let sectionPhoto = programmeSectionPhoto(p.slug, s.eyebrow);
+          @let sectionPhoto = programmeSectionPhoto(p.slug, s.eyebrow, s.sourceSlug);
           <article class="feature" [class.feature--reverse]="i % 2 === 1" [class.feature--compact]="i === p.sections.length - 1" appReveal>
             <div class="feature__media">
               <div class="heco-photo" [class.heco-photo--wide]="i !== p.sections.length - 1" [class.heco-photo--tall]="i === p.sections.length - 1">
@@ -233,6 +233,7 @@ export class ProgrammeComponent implements OnDestroy {
   private route = inject(ActivatedRoute);
   private subscription: Subscription;
   programme: Programme | undefined;
+  workArea: WorkArea | undefined;
   related: Programme[] = [];
 
   constructor() {
@@ -244,32 +245,66 @@ export class ProgrammeComponent implements OnDestroy {
   }
 
   programmeHeroImage(_slug: string): string {
-    return 'assets/images/pages/our-work/hero/programme-hero.jpg';
+    return this.workArea?.image ?? 'assets/images/pages/our-work/hero/programme-hero.jpg';
   }
 
-  programmeSectionPhoto(slug: string, eyebrow: string): ProgrammeSectionPhoto {
+  programmeSectionPhoto(slug: string, eyebrow: string, sourceSlug?: string): ProgrammeSectionPhoto {
     const section = eyebrow.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const photo = PROGRAMME_SECTION_PHOTOS[slug]?.[section];
+    const photo = PROGRAMME_SECTION_PHOTOS[sourceSlug ?? slug]?.[section];
     if (!photo) {
-      throw new Error(`Missing programme section photo for ${slug}/${section}.`);
+      throw new Error(`Missing programme section photo for ${sourceSlug ?? slug}/${section}.`);
     }
     return photo;
   }
 
   relatedProgrammeImage(slug: string, relatedSlug: string): string {
+    if (this.workArea) {
+      return WORK_AREAS.find(area => area.slug === relatedSlug)?.image
+        ?? 'assets/images/pages/our-work/hero/programme-hero.jpg';
+    }
     return `assets/images/pages/programmes/${slug}/related-programmes/${relatedSlug}.jpg`;
   }
 
   programmeCtaBackground(slug: string): string {
+    if (this.workArea) {
+      return `url("/${this.workArea.image}")`;
+    }
     return `url("/assets/images/pages/programmes/${slug}/cta/background.jpg")`;
   }
 
   private load(slug: string) {
-    this.programme = PROGRAMMES.find(p => p.slug === slug);
+    this.workArea = WORK_AREAS.find(area => area.slug === slug);
+    this.programme = this.workArea
+      ? {
+          slug: this.workArea.slug,
+          index: '01',
+          title: this.workArea.title,
+          tag: this.workArea.tag,
+          intro: this.workArea.intro,
+          summary: this.workArea.summary,
+          sections: this.workArea.programmes.flatMap(programme =>
+            programme.sections.map(section => ({ ...section, sourceSlug: programme.slug }))
+          )
+        }
+      : PROGRAMMES.find(p => p.slug === slug);
     if (this.programme) {
-      const others = PROGRAMMES.filter(p => p.slug !== slug);
-      this.related = [others[(PROGRAMMES.indexOf(this.programme) + 1) % others.length],
-                      others[(PROGRAMMES.indexOf(this.programme) + 2) % others.length]].slice(0, 3);
+      if (this.workArea) {
+        this.related = WORK_AREAS.filter(area => area.slug !== slug).slice(0, 2).map(area => ({
+            slug: area.slug,
+            title: area.title,
+            tag: area.tag,
+            summary: area.summary,
+            intro: area.intro,
+            index: '01',
+            sections: []
+          }));
+      } else {
+        const others = PROGRAMMES.filter(p => p.slug !== slug);
+        this.related = [
+          others[(PROGRAMMES.indexOf(this.programme) + 1) % others.length],
+          others[(PROGRAMMES.indexOf(this.programme) + 2) % others.length]
+        ].slice(0, 3);
+      }
     } else {
       this.related = [];
     }

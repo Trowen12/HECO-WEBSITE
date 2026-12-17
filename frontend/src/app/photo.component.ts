@@ -190,6 +190,9 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
         </div>
       } @else {
         <img [src]="resolvedSrc" [alt]="resolvedAlt"
+             [attr.loading]="isPriority ? 'eager' : 'lazy'"
+             [attr.fetchpriority]="isPriority ? 'high' : 'auto'"
+             decoding="async"
              [style.object-position]="focalPosition"
              style="width:100%;height:100%;object-fit:cover">
       }
@@ -270,10 +273,15 @@ export class PhotoComponent {
   @Input() frameless = false;
   /** CSS object-position value, e.g. "50% 35%". */
   @Input() focalPosition = '50% 50%';
+  /** Eagerly load above-the-fold hero images. */
+  @Input() priority = false;
   /** Optional video poster path shown before playback. */
   @Input() poster = '';
   isPlaying = false;
   playbackError = '';
+  get isPriority(): boolean {
+    return this.priority || this.label.includes('HERO');
+  }
 
   async playVideo(video: HTMLVideoElement): Promise<void> {
     this.playbackError = '';
