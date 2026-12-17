@@ -15,18 +15,43 @@ import { CONTACT, NAV_ITEMS } from './site-content';
         <img class="brand__logo" src="assets/images/shared/brand/Logo.png" alt="Hope Empowerment Community Organisation">
       </a>
 
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="nav__link" routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="is-active">Home</a>
-        <a class="nav__link" routerLink="/who-we-are" routerLinkActive="is-active">Who We Are</a>
-        <a class="nav__link" routerLink="/our-approach" routerLinkActive="is-active">Our Approach</a>
-        <a class="nav__link" routerLink="/our-work" routerLinkActive="is-active">Our Work</a>
-        <a class="nav__link" routerLink="/news-stories" routerLinkActive="is-active">Stories &amp; News</a>
-        <a class="nav__link" routerLink="/get-involved" routerLinkActive="is-active">Get Involved</a>
-        <a class="nav__link" routerLink="/contact" routerLinkActive="is-active">Contact</a>
+      <nav class="nav" [class.is-dismissed]="desktopDropdownsDismissed" aria-label="Primary navigation"
+           (focusin)="showDesktopDropdowns()">
+        @for (item of items; track item.label) {
+          @if (item.children) {
+            <div class="nav__item" routerLinkActive="is-current"
+                 (mouseenter)="showDesktopDropdowns()" (mouseleave)="dismissDesktopDropdowns()">
+              <a class="nav__link" [routerLink]="item.link ?? '/'" [routerLinkActiveOptions]="{ exact: true }"
+                 routerLinkActive="is-active" [attr.aria-haspopup]="true"
+                 (click)="dismissDesktopDropdowns()">
+                {{ item.label }} <span class="caret" aria-hidden="true"></span>
+              </a>
+              <div class="dropdown" [class.dropdown--wide]="item.label === 'Our Work'"
+                   [class.dropdown--align-right]="item.label === 'Get Involved'">
+                <ul class="dropdown__list">
+                  @for (child of item.children; track child.link + child.label) {
+                    @if (child.link !== item.link || child.fragment) {
+                      <li>
+                        <a [routerLink]="child.link" [fragment]="child.fragment" routerLinkActive="is-active"
+                           (click)="dismissDesktopDropdowns()">
+                          {{ child.label }}
+                          @if (child.note) { <small>{{ child.note }}</small> }
+                        </a>
+                      </li>
+                    }
+                  }
+                </ul>
+              </div>
+            </div>
+          } @else {
+            <a class="nav__link" [routerLink]="item.link ?? '/'" [routerLinkActiveOptions]="{ exact: true }"
+               routerLinkActive="is-active" (click)="dismissDesktopDropdowns()">{{ item.label }}</a>
+          }
+        }
       </nav>
 
       <div class="header__actions">
-        <a class="btn btn--blue nav-cta" routerLink="/donate">Donate <span class="arrow" aria-hidden="true"></span></a>
+        <a class="btn nav-cta" routerLink="/donate">Donate <span class="arrow" aria-hidden="true"></span></a>
         <button class="nav-toggle" type="button" [attr.aria-expanded]="mobileOpen"
                 [attr.aria-label]="mobileOpen ? 'Close navigation menu' : 'Open navigation menu'"
                 aria-controls="mobile-nav" (click)="toggleMobile()">
@@ -80,6 +105,7 @@ export class SiteHeaderComponent implements OnInit, OnDestroy {
   scrolled = false;
   mobileOpen = false;
   mobileOpenItem: string | null = null;
+  desktopDropdownsDismissed = false;
   private sub?: Subscription;
 
   ngOnInit() {
@@ -99,6 +125,7 @@ export class SiteHeaderComponent implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   onEscape() {
     if (this.mobileOpen) this.closeMobile();
+    this.dismissDesktopDropdowns();
   }
 
   @HostListener('window:resize')
@@ -118,4 +145,6 @@ export class SiteHeaderComponent implements OnInit, OnDestroy {
   toggleMobileItem(name: string) {
     this.mobileOpenItem = this.mobileOpenItem === name ? null : name;
   }
+  showDesktopDropdowns() { this.desktopDropdownsDismissed = false; }
+  dismissDesktopDropdowns() { this.desktopDropdownsDismissed = true; }
 }

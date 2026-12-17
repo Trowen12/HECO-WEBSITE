@@ -145,6 +145,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', link: '/' },
   {
     label: 'Who We Are',
+    link: '/who-we-are',
     children: [
       { label: 'Who We Are', link: '/who-we-are' },
       { label: 'Vision & Mission', link: '/vision-mission' },
@@ -154,6 +155,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Our Approach', link: '/our-approach' },
   {
     label: 'Our Work',
+    link: '/our-work',
     children: [
       { label: 'Overview', link: '/our-work' },
       ...PROGRAMMES.map(p => ({ label: p.title, link: `/our-work/${p.slug}`, note: p.tag }))
@@ -162,6 +164,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Stories & News', link: '/news-stories' },
   {
     label: 'Get Involved',
+    link: '/get-involved',
     children: [
       { label: 'Partner With Us', link: '/get-involved', fragment: 'partner' },
       { label: 'Volunteer', link: '/volunteer' },

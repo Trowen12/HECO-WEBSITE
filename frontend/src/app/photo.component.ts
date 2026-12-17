@@ -58,8 +58,8 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
     alt: 'Schoolchildren tending a garden.'
   },
   'DONATE-HERO': {
-    src: 'assets/images/pages/donate/hero/donation-hero.jpg',
-    alt: 'Children gathered together outdoors.'
+    src: 'assets/images/pages/get-involved/hero/family-outside-home.jpg',
+    alt: 'A community worker standing with children outside their home.'
   },
   'DONATE-IMAGE': {
     src: 'assets/images/pages/donate/why-support/supporting-households.jpg',
@@ -74,8 +74,8 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
     alt: 'Schoolchildren tending a garden.'
   },
   'VOLUNTEER-IMAGE': {
-    src: 'assets/images/pages/volunteer/opportunities/volunteer-field-work.jpg',
-    alt: 'A child sweeping outside a home.'
+    src: 'assets/images/pages/news-stories/gallery/community-learning.jpg',
+    alt: 'Community members taking part in a learning session.'
   },
   'SKILLS-IMAGE': {
     src: 'assets/images/pages/news-stories/hero/stories-hero.jpg',
@@ -114,8 +114,8 @@ const PHOTO_SOURCES: Record<string, { src: string; alt: string }> = {
     alt: 'An adult walking with children along a village path.'
   },
   'VOLUNTEER-HERO': {
-    src: 'assets/images/pages/volunteer/hero/volunteer-hero.jpg',
-    alt: 'Children with bicycles on a rural road.'
+    src: 'assets/images/pages/get-involved/hero/family-outside-home.jpg',
+    alt: 'A community worker standing with children outside their home.'
   },
   'WHO-WE-ARE-HERO': {
     src: 'assets/images/pages/who-we-are/hero/family-outside-home.jpg',

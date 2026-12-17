@@ -6,6 +6,144 @@ import { HeroScrollDirective } from './hero-scroll.directive';
 import { PROGRAMMES, Programme } from './site-content';
 import { Subscription } from 'rxjs';
 
+type ProgrammeSectionPhoto = {
+  src: string;
+  alt: string;
+};
+
+const PROGRAMME_SECTION_PHOTOS: Record<string, Record<string, ProgrammeSectionPhoto>> = {
+  'household-empowerment': {
+    'why-it-matters': {
+      src: 'assets/images/pages/who-we-are/community-centred-work/background.jpg',
+      alt: 'A community worker meets a child and her grandparents outside their home.'
+    },
+    'how-we-work': {
+      src: 'assets/images/pages/home/approach/approach-image.jpg',
+      alt: 'Community members take part in a practical planning session.'
+    },
+    'building-capacity': {
+      src: 'assets/images/pages/programmes/household-empowerment/building-capacity/section-image.jpg',
+      alt: 'A household participant completes a form during a mentoring session.'
+    },
+    'the-outcome': {
+      src: 'assets/images/pages/our-approach/programme-areas/family-outdoors.jpg',
+      alt: 'A mentor stands with children outside a community building.'
+    }
+  },
+  'sustainable-livelihoods': {
+    'the-opportunity': {
+      src: 'assets/images/pages/home/programme-panels/sustainable-livelihoods.jpg',
+      alt: 'A market vendor displays fresh produce at her stall.'
+    },
+    'skills-and-mentorship': {
+      src: 'assets/images/pages/home/approach/approach-image.jpg',
+      alt: 'A community worker leads a practical learning session.'
+    },
+    'household-resilience': {
+      src: 'assets/images/pages/who-we-are/community-centred-work/background.jpg',
+      alt: 'A community worker meets a child and her grandparents outside their home.'
+    }
+  },
+  agriculture: {
+    'why-agriculture': {
+      src: 'assets/images/pages/programmes/agriculture/practical-skills/section-image.jpg',
+      alt: 'Two farmers work together in a cultivated field.'
+    },
+    'practical-skills': {
+      src: 'assets/images/pages/home/programme-panels/agriculture.jpg',
+      alt: 'Schoolchildren tend crops in a garden.'
+    },
+    'from-farm-to-table': {
+      src: 'assets/images/pages/home/programme-panels/sustainable-livelihoods.jpg',
+      alt: 'A market vendor displays fresh produce at her stall.'
+    }
+  },
+  'education-support': {
+    'the-goal': {
+      src: 'assets/images/pages/home/programme-panels/education-support.jpg',
+      alt: 'Two schoolboys stand together outside their school.'
+    },
+    'parent-and-community-involvement': {
+      src: 'assets/images/pages/home/approach/approach-image.jpg',
+      alt: 'Community members take part in a school-based discussion.'
+    },
+    'long-term-view': {
+      src: 'assets/images/pages/home/programme-panels/capacity-building.jpg',
+      alt: 'Children study together by lamplight.'
+    }
+  },
+  'capacity-building': {
+    'who-benefits': {
+      src: 'assets/images/pages/home/approach/approach-image.jpg',
+      alt: 'Community members gather for a practical learning session.'
+    },
+    'how-it-works': {
+      src: 'assets/images/pages/programmes/agriculture/practical-skills/section-image.jpg',
+      alt: 'Farmers practice planting techniques in a field.'
+    },
+    'local-ownership': {
+      src: 'assets/images/pages/home/programme-panels/agriculture.jpg',
+      alt: 'Schoolchildren work together in a community garden.'
+    }
+  },
+  'financial-literacy': {
+    'the-need': {
+      src: 'assets/images/pages/our-approach/programme-areas/community-gathering.jpg',
+      alt: 'Community members review money and records together.'
+    },
+    'what-we-cover': {
+      src: 'assets/images/pages/programmes/household-empowerment/building-capacity/section-image.jpg',
+      alt: 'A participant completes a form during a household planning session.'
+    },
+    'the-link': {
+      src: 'assets/images/pages/home/programme-panels/financial-literacy.jpg',
+      alt: 'Community members discuss household finances around a table.'
+    }
+  },
+  'community-leadership': {
+    'why-leadership': {
+      src: 'assets/images/pages/home/approach/approach-image.jpg',
+      alt: 'Community members meet to discuss local development.'
+    },
+    participation: {
+      src: 'assets/images/pages/programmes/household-empowerment/how-we-work/section-image.jpg',
+      alt: 'Community members take part in a group discussion.'
+    },
+    accountability: {
+      src: 'assets/images/pages/our-approach/programme-areas/community-gathering.jpg',
+      alt: 'Community members review shared financial records at a meeting.'
+    }
+  },
+  'child-development': {
+    'the-whole-child': {
+      src: 'assets/images/pages/home/programme-panels/capacity-building.jpg',
+      alt: 'Children study together by lamplight.'
+    },
+    'household-connection': {
+      src: 'assets/images/pages/who-we-are/community-centred-work/background.jpg',
+      alt: 'A community worker meets a child and her grandparents outside their home.'
+    },
+    'community-support': {
+      src: 'assets/images/pages/our-approach/programme-areas/family-outdoors.jpg',
+      alt: 'A mentor spends time with children in their community.'
+    }
+  },
+  'health-wellbeing': {
+    'awareness-first': {
+      src: 'assets/images/pages/home/approach/approach-image.jpg',
+      alt: 'Community members take part in an information session.'
+    },
+    partnership: {
+      src: 'assets/images/pages/programmes/household-empowerment/how-we-work/section-image.jpg',
+      alt: 'Community members and local partners meet together.'
+    },
+    'the-link-to-education': {
+      src: 'assets/images/pages/home/programme-panels/education-support.jpg',
+      alt: 'Schoolboys stand together outside their school.'
+    }
+  }
+};
+
 /**
  * Individual programme editorial page, /our-work/:slug
  * Driven by the PROGRAMMES content model; each page gets its own
@@ -30,10 +168,11 @@ import { Subscription } from 'rxjs';
     <section class="section">
       <div class="container">
         @for (s of p.sections; track s.title; let i = $index) {
+          @let sectionPhoto = programmeSectionPhoto(p.slug, s.eyebrow);
           <article class="feature" [class.feature--reverse]="i % 2 === 1" [class.feature--compact]="i === p.sections.length - 1" appReveal>
             <div class="feature__media">
               <div class="heco-photo" [class.heco-photo--wide]="i !== p.sections.length - 1" [class.heco-photo--tall]="i === p.sections.length - 1">
-                <heco-photo [src]="programmeSectionImage(p.slug, s.eyebrow)" [label]="photoLabel(p.slug, i)"></heco-photo>
+                <heco-photo [src]="sectionPhoto.src" [alt]="sectionPhoto.alt"></heco-photo>
               </div>
             </div>
             <div class="feature__body">
@@ -104,13 +243,17 @@ export class ProgrammeComponent implements OnDestroy {
     this.subscription.unsubscribe();
   }
 
-  programmeHeroImage(slug: string): string {
-    return `assets/images/pages/programmes/${slug}/hero/hero-image.jpg`;
+  programmeHeroImage(_slug: string): string {
+    return 'assets/images/pages/our-work/hero/programme-hero.jpg';
   }
 
-  programmeSectionImage(slug: string, eyebrow: string): string {
+  programmeSectionPhoto(slug: string, eyebrow: string): ProgrammeSectionPhoto {
     const section = eyebrow.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return `assets/images/pages/programmes/${slug}/${section}/section-image.jpg`;
+    const photo = PROGRAMME_SECTION_PHOTOS[slug]?.[section];
+    if (!photo) {
+      throw new Error(`Missing programme section photo for ${slug}/${section}.`);
+    }
+    return photo;
   }
 
   relatedProgrammeImage(slug: string, relatedSlug: string): string {
@@ -132,19 +275,4 @@ export class ProgrammeComponent implements OnDestroy {
     }
   }
 
-  photoLabel(slug: string, index: number): string {
-    const labels: Record<string, string[]> = {
-      'household-empowerment': ['FAMILY-IMAGE', 'COMMUNITY-IMAGE', 'FIELD-WORK-IMAGE', 'CHILDREN-IMAGE'],
-      'sustainable-livelihoods': ['SKILLS-IMAGE', 'STORIES-HERO', 'SUPPORT-IMAGE'],
-      'agriculture': ['COMMUNITY-IMAGE', 'FIELD-WORK-IMAGE', 'AGRICULTURE-IMAGE'],
-      'education-support': ['OUR-WORK-HERO', 'CHILDREN-IMAGE', 'FAMILY-IMAGE'],
-      'capacity-building': ['FEATURED-STORY', 'FIELD-WORK-IMAGE', 'COMMUNITY-IMAGE'],
-      'financial-literacy': ['STORIES-HERO', 'SUPPORT-IMAGE', 'COMMUNITY-IMAGE'],
-      'community-leadership': ['COMMUNITY-IMAGE', 'WHO-WE-ARE-HERO', 'MITYANA-IMAGE'],
-      'child-development': ['CHILDREN-IMAGE', 'FAMILY-IMAGE', 'FEATURED-STORY'],
-      'health-wellbeing': ['CHILDREN-IMAGE', 'COMMUNITY-IMAGE', 'FIELD-WORK-IMAGE']
-    };
-    const choices = labels[slug] ?? ['COMMUNITY-IMAGE'];
-    return choices[index % choices.length].replace('STORIES-HERO', 'SKILLS-IMAGE');
-  }
 }
