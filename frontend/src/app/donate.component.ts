@@ -20,7 +20,6 @@ import { CONTACT, PROGRAMMES } from './site-content';
           Every contribution helps HECO empower families and give children in Mityana District a better chance.
         </p>
         <div class="hero__actions anim anim-4">
-          <a class="btn btn--orange btn--lg" href="#donate">Make a Donation <span class="arrow arrow--down" aria-hidden="true"></span></a>
           <a class="btn btn--outline-dark btn--lg" routerLink="/contact">Contact Us</a>
         </div>
       </div>

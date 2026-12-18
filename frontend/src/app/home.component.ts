@@ -20,7 +20,7 @@ import { PROGRAMMES, TIMELINE } from './site-content';
       <p class="home-hero__lead anim anim-2">HECO works to <strong>strengthen households and empower communities</strong> through sustainable, community-centred development in Mityana District, Uganda.</p>
       <div class="home-hero__actions anim anim-3">
         <a class="btn btn--blue" routerLink="/our-work">Explore Our Work</a>
-        <a class="btn btn--outline-dark" routerLink="/get-involved">Get Involved</a>
+        <a class="btn btn--outline-dark" routerLink="/get-involved">Walk With Us</a>
       </div>
     </div>
     <div class="home-hero__media">
