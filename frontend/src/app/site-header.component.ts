@@ -32,7 +32,7 @@ import { CONTACT, NAV_ITEMS } from './site-content';
                   @for (child of item.children; track child.link + child.label) {
                     @if (child.link !== item.link || child.fragment) {
                       <li>
-                        <a [routerLink]="child.link" [fragment]="child.fragment" routerLinkActive="is-active"
+                        <a [routerLink]="child.link" [fragment]="child.fragment"
                            (click)="dismissDesktopDropdowns()">
                           {{ child.label }}
                           @if (child.note) { <small>{{ child.note }}</small> }

@@ -18,13 +18,13 @@ import { HeroScrollDirective } from './hero-scroll.directive';
       <h1 class="anim anim-2">Share your time and skills.</h1>
       <p class="hero__lead anim anim-3" style="max-width:56ch">Volunteers are essential to HECO's work with households, schools and communities in Mityana District.</p>
       </div>
-      <div class="hero__media"><heco-photo src="assets/images/pages/volunteer/hero/volunteer-hero.jpg" label="VOLUNTEER-HERO"></heco-photo></div>
+      <div class="hero__media"><heco-photo label="VOLUNTEER-HERO"></heco-photo></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="split">
+      <div class="split split--form-panel">
         <div appReveal>
           <p class="eyebrow">Why Volunteer</p>
           <h2>Your skills can strengthen a household.</h2>
@@ -33,8 +33,8 @@ import { HeroScrollDirective } from './hero-scroll.directive';
             or helping with administration, volunteers bring energy, expertise and local
             knowledge that multiplies HECO's impact.
           </p>
-          <div class="heco-photo heco-photo--tall" style="margin-top:32px"><heco-photo src="assets/images/pages/volunteer/opportunities/volunteer-field-work.jpg" label="VOLUNTEER-IMAGE"></heco-photo></div>
-          <p class="photo-caption">Community life in a home setting.</p>
+          <div class="heco-photo heco-photo--tall" style="margin-top:32px"><heco-photo label="VOLUNTEER-IMAGE"></heco-photo></div>
+          <p class="photo-caption">Community members learning together.</p>
         </div>
 
         <div appReveal data-delay="1">
